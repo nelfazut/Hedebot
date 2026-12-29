@@ -53,7 +53,6 @@ class Utilitaires(commands.Cog):
         return ""
     
     async def attente_smhj(self, smhj : str):
-        print("test6")
         matches = re.findall(r'(\d+(?:\.\d+)?)([smhj])', smhj.lower())
         total_secondes = 0
         multiplicateurs = {'s': 1, 'm': 60, 'h': 3600, 'j': 86400}
@@ -75,9 +74,7 @@ class Utilitaires(commands.Cog):
         if error:
             return await ctx.send(error)
         await ctx.send("Quête acceptée")
-        print("test1")
         await self.attente_smhj(temps)
-        print("test3")
         await ctx.send(f"{message} {ctx.author.mention}")
                 
     @commands.command(name="rapppel")
