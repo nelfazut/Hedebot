@@ -51,11 +51,13 @@ class Utilitaires(commands.Cog):
         if total_secondes <= 0:
             return "Le temps doit être supérieur à 0."
         return ""
+    
     async def attente_smhj(self, smhj : str):
+        print("test6")
         matches = re.findall(r'(\d+(?:\.\d+)?)([smhj])', smhj.lower())
         total_secondes = 0
         multiplicateurs = {'s': 1, 'm': 60, 'h': 3600, 'j': 86400}
-
+        print(matches)
         for valeur, unite in matches:
             total_secondes += float(valeur) * multiplicateurs[unite]
 
@@ -69,11 +71,13 @@ class Utilitaires(commands.Cog):
         message: str = commands.parameter(description="Le texte du rappel à envoyer")
     ):
         """Crée un rappel personnalisé après un certain temps"""
-        error = self.test_regex(message)
+        error = self.test_regex(temps)
         if error:
             return await ctx.send(error)
         await ctx.send("Quête acceptée")
-        await attente_smhj(self, message)
+        print("test1")
+        await self.attente_smhj(temps)
+        print("test3")
         await ctx.send(f"{message} {ctx.author.mention}")
                 
     @commands.command(name="rapppel")
