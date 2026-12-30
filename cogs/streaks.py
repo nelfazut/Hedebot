@@ -22,7 +22,7 @@ class Streaks(commands.Cog):
             return self.guild.get_channel(self.bot.config["DEFAULT_CHANNEL"])
         return None
 
-    @tasks.loop(time=[datetime.time(hour=h, minute=0, second=0, tzinfo=TZ_FRANCE) for h in range(18, 24)])
+    @tasks.loop(time=[datetime.time(hour=h, minute=0, second=0, tzinfo=TZ_FRANCE) for h in range(20, 24)])
     async def rappel_streak(self):
         now = datetime.datetime.now(TZ_FRANCE)
         current_hour = now.hour
