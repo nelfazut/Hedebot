@@ -127,9 +127,9 @@ class StreakMgr:
                     active_streak = 0
             
             if active_streak >= 30:
-                # 30j = 23h | 45j = 22h | 60j = 21h | 75j = 20h | 90j = 19h | 105j = 18h
+                # 30j = 23h | 45j = 22h | 60j = 21h | 75j = 20h
                 shifts = (active_streak - 30) // 15
-                shift_hours = min(5, shifts) # Max 5h de décalage (donc 18h)
+                shift_hours = min(3, shifts) # Max 3h de décalage (donc 20h)
                 target_hour = 23 - shift_hours
                 
                 if current_hour == target_hour:
